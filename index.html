@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chili Tsunami team manager hub</title>
+<meta name="claude:search" content="A team manager's hub for a youth soccer team's season: schedule and game tracker for leagues, state cup and tournaments, an expense ledger that reads bank screenshots, attendance and fitness stats, a month-by-month manager checklist, and quick links. Ocean-blue dashboard with tabs, tables and progress bars, like a team management dashboard or club admin portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fb,#07131d);--card:light-dark(#ffffff,#0d2132);--ink:light-dark(#0c1b28,#e8f1f8);--mute:light-dark(#4d6274,#9db3c6);
+--sea:light-dark(#0b5394,#2f8fe0);--deep:#08365f;--foam:#e9f5ff;--chili:light-dark(#c8231b,#ff5a4f);--line:light-dark(#d5e1ea,#1d3a52);
+--ok:light-dark(#1d7a46,#4fd08a);--warn:light-dark(#9a5b00,#f0b34a);--chip:light-dark(#e6f0f8,#12304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+a{color:var(--sea)}
+header{background:var(--deep);color:var(--foam);position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:auto;padding:28px 20px 70px;position:relative;z-index:1}
+header p{margin:6px 0 0;color:#bfe0ff;font-size:17px}
+header svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:0 12px}
+nav a{flex:none;padding:14px 14px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--chili)}
+main{max-width:1240px;margin:auto;padding:24px 16px 60px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.big{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:700;line-height:1}
+.lab{color:var(--mute);font-size:14px}
+.kpi .big.r{color:var(--chili)}
+.mt{margin-top:24px}.mt0{margin-top:0}.muted{color:var(--mute)}.small{font-size:14px}
+.links{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.links a{display:block;padding:14px 16px;border-radius:10px;background:var(--sea);color:#fff;text-decoration:none;font-weight:600;min-height:44px}
+.links a span{display:block;font-weight:400;font-size:14px;opacity:.85}
+.links a.alt{background:var(--chip);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--chip);font-size:13px;white-space:nowrap}
+.chip.w{background:var(--ok);color:#fff}.chip.l{background:var(--chili);color:#fff}.chip.warn{background:var(--warn);color:#fff}
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sea)}
+.bar.r i{background:var(--chili)}
+.brow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+textarea{min-height:110px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--sea)}
+:focus-visible{outline:3px solid var(--chili);outline-offset:2px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 16px;min-height:44px;background:var(--sea);color:#fff;cursor:pointer}
+button.ghost{background:var(--chip);color:var(--ink)}button.red{background:var(--chili)}
+button:disabled{opacity:.55;cursor:default}
+button.x{background:none;color:var(--mute);padding:6px 10px;min-height:36px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-items:end}
+.form .wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{padding:10px 14px;border-radius:8px;background:var(--chip);font-size:15px}
+.note.warn{border-left:4px solid var(--warn)}
+.comp{border-top:5px solid var(--sea)}.comp.t{border-top-color:var(--chili)}
+.duty{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.duty.done span.t{text-decoration:line-through;color:var(--mute)}
+.duty .m{flex:none;width:6.5em;font-size:13px;color:var(--mute);padding-top:2px}
+.duty.now .m{color:var(--chili);font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.drop.over{border-color:var(--sea);background:var(--chip)}
+.hide{display:none!important}
+.status{font-size:14px;color:var(--mute);min-height:1.4em}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.brow{grid-template-columns:minmax(0,7em) minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="in">
+  <h1>Chili Tsunami team manager hub</h1>
+  <p>2026–27 season · 17 players · schedule, money, team data and duties in one place</p>
+ </div>
+ <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 50 C150 10 300 90 450 50 S750 10 900 50 S1100 80 1200 40 V90 H0Z" fill="#0b5394" opacity=".55"/>
+  <path d="M0 65 C200 30 350 95 600 60 S950 30 1200 62 V90 H0Z" fill="#2f8fe0" opacity=".45"/>
+  <path d="M0 78 C250 60 450 95 700 76 S1000 62 1200 80 V90 H0Z" fill="var(--bg)"/>
+ </svg>
+</header>
+<nav aria-label="Hub sections"><div class="scroll" id="nav">
+ <a href="#home">Home</a><a href="#schedule">Schedule</a><a href="#money">Expenses</a><a href="#team">Team data</a><a href="#duties">Duties</a><a href="#links">Links &amp; applications</a>
+</div></nav>
+<main>
+<p class="status" id="dbStatus">Connecting to saved data…</p>
+
+<!-- HOME -->
+<section data-view="home">
+ <div class="grid">
+  <div class="card kpi"><div class="lab">Fall Thruway record (W-L-T)</div><div class="big" id="kRec">6-0-0</div><div class="small muted" id="kRecSub">28 goals for, 4 against</div></div>
+  <div class="card kpi"><div class="lab">Team ledger balance</div><div class="big" id="kBal">$0.00</div><div class="small muted" id="kBalSub">Add transactions in Expenses</div></div>
+  <div class="card kpi"><div class="lab">Practice attendance (season)</div><div class="big" id="kAtt">–</div><div class="small muted" id="kAttSub"></div></div>
+  <div class="card kpi"><div class="lab">Next game</div><div class="big r" id="kNext" style="font-size:30px">None scheduled</div><div class="small muted" id="kNextSub">Add games in Schedule</div></div>
+ </div>
+ <h2 class="mt">Quick links</h2>
+ <div class="links" id="quickLinks"></div>
+ <div class="g2 mt">
+  <div class="card"><h3>Coming up</h3><div id="upcoming"></div></div>
+  <div class="card"><h3>This month's duties</h3><div id="nowDuties"></div><p class="small"><a href="#duties">All duties</a></p></div>
+ </div>
+ <h2 class="mt">Spring 2027 competitions</h2>
+ <div class="grid" id="compCardsHome"></div>
+</section>
+
+<!-- SCHEDULE -->
+<section data-view="schedule">
+ <div class="note row" style="justify-content:space-between"><span>The live team schedule families see is in <b>TeamSnap</b>. Track scheduling here, then post each game to TeamSnap.</span><a id="tsBtn" class="chip" style="padding:10px 14px" href="https://go.teamsnap.com">Open TeamSnap</a></div>
+ <div class="grid mt" id="compCards"></div>
+
+ <div class="g2 mt">
+  <div class="card">
+   <h3>Add a game</h3>
+   <form id="gForm" class="form">
+    <div><label for="gComp">Competition</label><select id="gComp"></select></div>
+    <div><label for="gDate">Date</label><input id="gDate" type="date" required></div>
+    <div><label for="gTime">Time</label><input id="gTime" type="time"></div>
+    <div><label for="gOpp">Opponent</label><input id="gOpp" placeholder="Team name"></div>
+    <div><label for="gHA">Home / away</label><select id="gHA"><option value="home">Home</option><option value="away">Away</option><option value="neutral">Neutral</option></select></div>
+    <div><label for="gLoc">Location / field</label><input id="gLoc"></div>
+    <div><label for="gStat">Status</label><select id="gStat"></select></div>
+    <div><button type="submit">Add game</button></div>
+   </form>
+  </div>
+  <div class="card" id="impCard">
+   <h3>Import a released tournament schedule</h3>
+   <p class="small muted mt0">Paste the schedule text or add a screenshot. Claude pulls out the Tsunami games for you to check before adding.</p>
+   <div class="form">
+    <div><label for="iComp">Competition</label><select id="iComp"></select></div>
+    <div><label for="iImg">Screenshot (optional)</label><input id="iImg" type="file" accept="image/*"></div>
+    <div class="wide"><label for="iText">Schedule text</label><textarea id="iText" placeholder="Paste the schedule here"></textarea></div>
+    <div><button id="iGo" type="button">Find our games</button></div>
+   </div>
+   <p class="status" id="iStatus"></p>
+   <div id="iReview"></div>
+  </div>
+ </div>
+
+ <div class="card mt">
+  <div class="row" style="justify-content:space-between"><h3>All games</h3>
+   <div class="row"><label for="gFilter" class="small" style="margin:0">Show</label><select id="gFilter" style="width:auto"></select></div></div>
+  <div id="gTable"></div>
+ </div>
+</section>
+
+<!-- MONEY -->
+<section data-view="money">
+ <div class="grid">
+  <div class="card kpi"><div class="lab">Money in</div><div class="big" id="mIn">$0.00</div></div>
+  <div class="card kpi"><div class="lab">Money out</div><div class="big r" id="mOut">$0.00</div></div>
+  <div class="card kpi"><div class="lab">Ledger balance</div><div class="big" id="mBal">$0.00</div><div class="small muted" id="mBalSub"></div></div>
+  <div class="card kpi"><div class="lab">Fundraising &amp; sponsorship</div><div class="big" id="mFund">$0.00</div></div>
+ </div>
+
+ <div class="g2 mt">
+  <div class="card" id="shotCard">
+   <h3>Add transactions from a bank screenshot</h3>
+   <div class="drop" id="drop"><p class="mt0">Drop screenshots here or</p><input id="shot" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple aria-label="Bank screenshots"><p class="small muted">Claude reads each transaction. You check them before anything is saved.</p></div>
+   <p class="status" id="sStatus"></p>
+   <div id="sReview"></div>
+  </div>
+  <div class="card">
+   <h3>Add a transaction by hand</h3>
+   <form id="tForm" class="form">
+    <div><label for="tDate">Date</label><input id="tDate" type="date" required></div>
+    <div><label for="tDir">Type</label><select id="tDir"><option value="out">Money out</option><option value="in">Money in</option></select></div>
+    <div><label for="tAmt">Amount ($)</label><input id="tAmt" type="number" step="0.01" min="0" required></div>
+    <div><label for="tCat">Category</label><select id="tCat"></select></div>
+    <div><label for="tComp">For</label><select id="tComp"></select></div>
+    <div class="wide"><label for="tDesc">Description</label><input id="tDesc" required></div>
+    <div><button type="submit">Add</button></div>
+   </form>
+   <h3 class="mt">Bank balance check</h3>
+   <div class="form">
+    <div><label for="openBal">Starting balance ($)</label><input id="openBal" type="number" step="0.01"></div>
+    <div><label for="bankBal">Bank says today ($)</label><input id="bankBal" type="number" step="0.01"></div>
+    <div><button id="balSave" type="button" class="ghost">Save</button></div>
+   </div>
+   <p class="status" id="balMsg"></p>
+  </div>
+ </div>
+
+ <div class="g2 mt">
+  <div class="card"><h3>Spending by category</h3><div id="byCat"></div></div>
+  <div class="card"><h3>Spending by competition</h3><div id="byComp"></div></div>
+ </div>
+
+ <div class="card mt">
+  <div class="row" style="justify-content:space-between"><h3>Ledger</h3>
+   <div class="row"><input id="tSearch" placeholder="Search" style="width:12em"><select id="tFilter" style="width:auto"><option value="">All</option><option value="in">Money in</option><option value="out">Money out</option></select><button id="tCopy" class="ghost" type="button">Copy for Google Sheets</button></div></div>
+  <p class="status" id="copyMsg"></p>
+  <div id="tTable"></div>
+ </div>
+</section>
+
+<!-- TEAM -->
+<section data-view="team">
+ <div class="note row" style="justify-content:space-between"><span id="liveMsg">Showing the Team Info 26-27 sheet as of Dec 20, 2026.</span>
+  <span class="row"><button id="liveBtn" type="button">Load live from Google Sheets</button><a id="sheetLink" href="#">Open the sheet</a></span></div>
+ <div class="g2 mt">
+  <div class="card"><h3 id="thTitle">Fall Thruway League results</h3><div id="thruway"></div></div>
+  <div class="card"><h3>2.2-mile run</h3><p class="small muted mt0" id="runSub"></p><div id="run"></div></div>
+ </div>
+ <div class="card mt"><h3>Practice attendance</h3><p class="small muted mt0" id="attSub"></p><div id="att"></div></div>
+ <div class="g2 mt">
+  <div class="card"><h3>Homework</h3><div id="hw"></div></div>
+  <div class="card"><h3>Expenses, fundraising and record tabs</h3><div id="otherTabs"></div></div>
+ </div>
+ <div class="card mt"><h3>Things to fix in the sheet</h3><ul id="dataNotes" class="small"></ul></div>
+</section>
+
+<!-- DUTIES -->
+<section data-view="duties">
+ <div class="g2">
+  <div class="card"><h3>My season jobs</h3><p class="small muted mt0">From your role this season.</p><div id="myDuties"></div>
+   <form id="cForm" class="row mt"><input id="cText" placeholder="Add a job" style="flex:1"><button type="submit">Add</button></form></div>
+  <div class="card"><h3>CSA coach and manager checklist</h3><p class="small muted mt0">From <a id="ckLink" href="#">Coaches_manager_checklist_2.pdf</a>. This month is highlighted. RDYSL items apply only if the team plays RDYSL; this season's leagues are Spring Thruway and Excelsior.</p><div id="csaDuties"></div></div>
+ </div>
+</section>
+
+<!-- LINKS -->
+<section data-view="links">
+ <div class="g2">
+  <div class="card"><h3>Tournament application kit</h3>
+   <p class="small muted mt0">Fill in once; copy it into tournament applications. Full game history is in GotSport.</p>
+   <form id="aForm" class="form">
+    <div><label for="aTeam">Team name</label><input id="aTeam"></div>
+    <div><label for="aAge">Age group / birth year</label><input id="aAge"></div>
+    <div><label for="aGot">GotSport team ID</label><input id="aGot"></div>
+    <div><label for="aUsc">US Club Soccer team ID</label><input id="aUsc"></div>
+    <div><label for="aNysw">NYSW team ID</label><input id="aNysw"></div>
+    <div><label for="aCoach">Head coach</label><input id="aCoach"></div>
+    <div class="wide"><label for="aHist">Past tournaments and results</label><textarea id="aHist" placeholder="e.g. 2025 Lakefront Classic, finalist"></textarea></div>
+    <div class="row wide"><button type="submit">Save</button><button type="button" class="ghost" id="aCopy">Copy for an application</button><a id="gotLink" href="https://system.gotsport.com">Open GotSport</a></div>
+   </form>
+   <p class="status" id="aMsg"></p>
+  </div>
+  <div class="card"><h3>Edit links</h3><p class="small muted mt0">Paste your team's own pages (for example the TeamSnap schedule page) so every button opens the right place.</p>
+   <form id="lForm"><div id="lFields" class="form"></div><div class="row mt"><button type="submit">Save links</button></div></form>
+   <p class="status" id="lMsg"></p></div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const SID='1Df3ybhzCqyLX_dHLQrWwoIgORcngU3xnzBsQcxrusak';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();const TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const fmtDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return esc(d||'');const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})};
+const fmtTime=t=>{if(!/^\d{1,2}:\d{2}/.test(t||''))return esc(t||'');let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${pad(m)} ${ap}`};
+
+/* ---------- fixed season facts ---------- */
+const COMPS=[
+ {id:'thruway',name:'Spring Thruway League',org:'US Club Soccer',kind:'league',when:'Spring 2027',role:'You schedule all games'},
+ {id:'excelsior',name:'Excelsior League',org:'NYSW · new this season',kind:'league',when:'Spring 2027',role:'You schedule all games'},
+ {id:'statecup',name:'State Cup',org:'NYSW',kind:'league',when:'Spring 2027',role:'You schedule all games'},
+ {id:'hershey',name:'Hershey tournament',org:'Memorial Day weekend',kind:'t',when:'May 29–31, 2027',role:'Post the schedule when it is released'},
+ {id:'cobras',name:'Cobras Soccer Club tournament',org:'Cobras',kind:'t',when:'June 2027',role:'Post the schedule when it is released'},
+ {id:'chili',name:'Chili Soccer Association tournament',org:'CSA',kind:'t',when:'June 2027',role:'Post the schedule when it is released'},
+ {id:'other',name:'Other / scrimmage',org:'',kind:'o',when:'',role:''}];
+const compName=id=>(COMPS.find(c=>c.id===id)||{name:id==='general'?'General team costs':id||''}).name;
+const STATUSES=['To schedule','Scheduled','Released','Posted in TeamSnap','Played','Cancelled'];
+const OUT_CATS=['League fees','State Cup fees','Tournament fees','Referee fees','Uniforms & gear','Equipment','Field & turf rental','Training','Travel & hotel','Club & registration','Video & streaming','Team events','Bank fees','Other expense'];
+const IN_CATS=['Player dues','Fundraising','Sponsorship','Refund','Other income'];
+const LINKS=[
+ ['teamsnap','TeamSnap','Team schedule','https://go.teamsnap.com'],
+ ['gotsport','GotSport','Team history for applications','https://system.gotsport.com'],
+ ['youtube','YouTube @tsunamisoccer','Team channel','https://www.youtube.com/@tsunamisoccer'],
+ ['ytstudio','YouTube Studio','Upload and manage videos','https://studio.youtube.com'],
+ ['sheet','Team Info 26-27','Expenses, attendance, stats, record','https://docs.google.com/spreadsheets/d/1Df3ybhzCqyLX_dHLQrWwoIgORcngU3xnzBsQcxrusak/edit'],
+ ['folder','26-27 Season folder','Google Drive','https://drive.google.com/drive/folders/1ZrKlVUQNF7KZib1ToVZs9GNfJQECPOsM'],
+ ['classroom','Google Classroom','Team class','https://classroom.google.com'],
+ ['checklist','Coach & manager checklist','Responsibilities (PDF)','https://drive.google.com/file/d/1MUoGPyvloS9YVvIgsVGYArlK33PcKzNV/view'],
+ ['csainfo','CSA manager info center','Fields, uniforms, tournaments','https://docs.google.com/spreadsheets/d/1-Hut-8-WBt0DHfUTeZQaTmL231yvJwKAPCwkBmUZtXU/edit'],
+ ['sponsor','Sponsorship folder','Sponsor letters and tax forms','https://drive.google.com/drive/folders/18bskD8drLKhlz7FUmu997MY-l9l3hfsU'],
+ ['fallthruway','Fall Thruway on GotSport','Fall 2026 event','https://system.gotsport.com/org_event/events/56788'],
+ ['usclub','US Club Soccer','Spring Thruway League','https://www.usclubsoccer.org'],
+ ['nysw','NY State West (NYSW)','Excelsior League and State Cup','https://www.nyswysa.org'],
+ ['csa','Chili Soccer Association','Club site','https://www.chilisoccer.org'],
+ ['l_thruway','Spring Thruway schedule page','Optional','',1],['l_excelsior','Excelsior League page','Optional','',1],['l_statecup','State Cup page','Optional','',1],
+ ['l_hershey','Hershey tournament page','Optional','',1],['l_cobras','Cobras tournament page','Optional','',1],['l_chili','CSA tournament page','Optional','',1]];
+const QUICK=['teamsnap','gotsport','youtube','sheet','folder','classroom','checklist','csainfo'];
+const MY_DUTIES=[
+ ['m1','Schedule all Spring Thruway League games (US Club Soccer)'],['m2','Schedule all Excelsior League games (NYSW)'],['m3','Schedule all State Cup games'],
+ ['m4','Post the Hershey tournament schedule to TeamSnap when released'],['m5','Post the Cobras tournament schedule to TeamSnap when released'],['m6','Post the Chili Soccer Association tournament schedule to TeamSnap when released'],
+ ['m7','Pull team history from GotSport for each tournament application'],['m8','Upload game videos to YouTube @tsunamisoccer'],['m9','Log bank transactions and reconcile the balance']];
+// [id, label, start month, end month (0 = any time)]
+const CSA=[
+ ['c1','Jul–Aug','Put together information to hand out at tryouts; take down player info',7,8],
+ ['c2','Aug–Sep','Work with coach and CSA field director to set up extra tryout dates',8,9],
+ ['c3','Aug–Sep','Submit roster to CSA registrar',8,9],
+ ['c4','Sep','Gather birth certificates for any new CSA player (black out SS#)',9,9],
+ ['c5','Sep–Oct','Verify with CSA registrar that all players are registered before indoor or fall practices',9,10],
+ ['c6','Sep','Set up team bank account (keep player money and personal money separate)',9,9],
+ ['c7','Sep','Work with coach on the budget and how team funds are handled; give parents the budget at least once a year',9,9],
+ ['c8','Sep–Jul','Work with coach and CSA field director to set up all indoor and outdoor practices',9,7],
+ ['c9','Sep','Give CSA registrar contact info for coach, assistant and team manager (risk management pass)',9,9],
+ ['c10','Sep','Have players choose jersey numbers',9,9],
+ ['c11','Sep','Create team contact list',9,9],
+ ['c12','Sep','Get familiar with the CSA website and CSA contacts',9,9],
+ ['c13','Oct','Send practice shirt sizes to CSA uniform coordinator (optional)',10,10],
+ ['c14','Any time','Fundraisers (optional)',0,0],
+ ['c15','Dec','Contact the Chili webmaster to add or update the team page',12,12],
+ ['c16','Dec–Jan','Get a team sponsor through the CSA Director of Sponsorship (they send a letter and forms)',12,1],
+ ['c17','Jan','Make sure all players are paid in full through CSA registrar',1,1],
+ ['c18','Jan','Contact team about the uniform sizing event; fill out the uniform spreadsheet for the CSA uniform coordinator',1,1],
+ ['c19','Late Jan','Register team in RDYSL / request division placement before the deadline; keep the team ID #',1,1],
+ ['c20','Any time','Manage team website',0,0],
+ ['c21','Jan–Apr','Register for all tournaments, including Chili\u2019s; coordinate travel and hotels for out-of-town tournaments (optional)',1,4],
+ ['c22','Jan–Feb','Collect medical releases (needed for all tournaments)',1,2],
+ ['c23','Jan–Feb','Collect pictures for player passes',1,2],
+ ['c24','Feb','Contact CSA equipment manager for equipment pickup (balls, ice packs, cones)',2,2],
+ ['c25','Feb–Mar','Prepare passes (CSA registrar gets passes to you by March)',2,3],
+ ['c26','Mar','Get certified roster from CSA registrar (needed for all tournaments)',3,3],
+ ['c27','Mar','Get passes and roster (with risk management passes) to RDYSL rep to certify and laminate; needed for all games',3,3],
+ ['c28','Mar','Attend mandatory RDYSL meeting (coach or manager)',3,3],
+ ['c29','May','Hand out Travel Director team picture forms; send picture date to team',5,5],
+ ['c30','May–Jul','Handle game changes with CSA field coordinator (changes after the March deadline cost a fee)',5,7],
+ ['c31','May–Jul','Prepare 2 game reports for all games (coach or manager)',5,7],
+ ['c32','May–Jul','Give money and game report to the referee at home games; CSA treasurer sends one check (coach or manager)',5,7],
+ ['c33','May–Jul','Give referee feedback to RDYSL (optional)',5,7],
+ ['c34','May–Jul','Snack schedule (optional)',5,7],
+ ['c35','Jul–Aug','Plan team party (optional)',7,8]];
+const inMonth=(a,b,m)=>!a||(a<=b?m>=a&&m<=b:m>=a||m<=b);
+
+/* ---------- Team Info 26-27 snapshot (Dec 20, 2026) ---------- */
+const SNAP={
+ Attendance:[[],["First Name","Last Name","","12/19","12/17","12/3","11/12","11/7","11/5","10/20","1013","9/28","9/17-run","9/16","9/14","9/3"],["#4","","","X","X","X","X","X","X","X","X","X","X","X","X","X"],["#1","","","X","X","X","X","X","X","X","X","X","X","X","X","X"],["#8","","","X","X","X","X","A","X","A","X","X","X","A","X","X"],["#13","","","X","X","X","X","X","X","X","X","X","X","X","X","X"],["#28","","","X","X","X","X","X","X","X","X","A","X","X","X","X"],["#18","","","A","X","X","X","A","X","X","LEFT EARLY","X","X","A","X","X"],["#2","","","X","X","X","X","X","X","A","X","X","X","X","X","A"],["#6","","","A","A","X","X","X","X","X","X","X","A","X","T","X"],["#3","","","A","X","X","X","X","A","A","X","X","X","X","X","A"],["#19","","","X","A","X","A","X","A","X","X","X","X","X","X","X"],["#10","","","X","X","A","X","X","A","A","X","X","X","X","X","X"],["#20","","","X","X","X","A","X","X","X","X","X","X","X","T","X"],["#11","","","X","X","X","X","X","X","A","A","X","X","X","X","X"],["#56","","","X","X","X","A","X","A","X","X","X","X","X","X","X"],["#99","","","A","X","X","X","X","X","X","X","X","X","X","X","X"],["#33","","","X","X","A","X","X","T","A","X","X","A","X","X","X"],["#17","","","X","A","A","A","X","A","X","A","X"]],
+ Stats:[["Link to Perrformance Record"],["https://docs.google.com/spreadsheets/d/1A7Qwa1Cns1Pqo0pkgl6ZaeHk0WIPLHj5r3OxcDkYJjc/edit?usp=share_link"],[],["","2.2 mile run- 9/17/26"],["#18","16:31"],["#13","16:40"],["#1","17:20"],["#4","18:20"],["#10","18:25"],["#20","19:15"],["#99","19:20"],["#28","19:29"],["#3","20:25"],["#8","21:20"],["#2","21:25"],["#11","21:38"],["#19","23:18"],["#56","23:19"],["#6"],["#33"]],
+ Thruway:[["Games","","","","","","Conflicts"],["113","W 4-1","@ ny rush pre-dpl","9/20 1:00 PM",""],["115","W 5-2","vs ROC SC","9/24 5:45 PM","Davis park field 3"],["120","W 4-0","vs. ROC SC","9/27 1:00 PM","Davis park field 3"],["111","W 7-0","vs. Rush Rochester","10/1 5:30 PM","Davis park field 3"],["119","W 5-0","@ rochester rush","10/12 5:00 PM",""],["106","W 3-1","@ wnyflash","10/18 1:00 PM",""]],
+ Homework:[[],["First Name","Last Name","October","November","January","February","March","April","May"],["#4",""],["#1",""],["#8",""],["#13",""],["#28",""],["#18",""],["#2",""],["#6",""],["#3",""],["#19",""],["#10",""],["#20",""],["#11",""],["#56",""],["#99",""],["#33",""]],
+ Expenses:[],Fundraising:[],Record:[[],[],["Pink the field","","Fall Thruway League"],[],[],[],[],[],["Scrimmages "]]};
+const TABS={Attendance:"'Attendance'!A1:DZ80",Stats:"'Stats'!A1:Z80",Thruway:"'Fall Thruway Scheduling'!A1:F80",Homework:"'Homework'!A1:Y80",Expenses:"'Expenses'!A1:Z200",Fundraising:"'Fundraising'!A1:Z200",Record:"'Record'!A1:AB80"};
+const sheet=JSON.parse(JSON.stringify(SNAP));
+
+/* ---------- saved state ---------- */
+let db=null,games=[],txns=[],done={},custom=[],links={},money={},app={};
+const loaded={};
+const link=k=>safeUrl(links[k])||(LINKS.find(l=>l[0]===k)||[])[3]||'';
+
+/* ---------- parsing the sheet ---------- */
+const cleanName=s=>String(s||'').trim();
+function parseAttendance(v){
+ const h=v.findIndex(r=>/first name/i.test(r?.[0]||''));if(h<0)return null;
+ const dates=[];v[h].forEach((c,i)=>{if(i>=2&&String(c||'').trim())dates.push([i,String(c).trim()])});
+ const players=[];
+ for(let r=h+1;r<v.length;r++){const row=v[r]||[];const fn=cleanName(row[0]);if(!fn)continue;
+  let p=0,a=0,t=0,rec=0;for(const[i]of dates){const m=String(row[i]||'').trim().toUpperCase();if(!m)continue;rec++;if(m==='A')a++;else{p++;if(m!=='X')t++}}
+  players.push({name:`${fn} ${cleanName(row[1])}`.trim(),p,a,t,rec});}
+ return{dates:dates.map(d=>d[1]),players};}
+function parseRun(v){
+ let link='';for(const r of v){const u=(r||[]).find(c=>/^https:\/\//.test(String(c||'')));if(u){link=u;break}}
+ const h=v.findIndex(r=>(r||[]).some(c=>/\brun\b/i.test(String(c||''))&&!/^https?:/i.test(String(c))));if(h<0)return{link,title:'',rows:[]};
+ const title=(v[h]||[]).find(c=>/run/i.test(String(c||'')));const rows=[];
+ for(let r=h+1;r<v.length;r++){const n=cleanName(v[r]?.[0]);if(!n)continue;rows.push({name:n,time:cleanName(v[r]?.[1])})}
+ return{link,title,rows};}
+const secs=t=>{const m=/^(\d+):(\d{2})$/.exec(t||'');return m?+m[1]*60+ +m[2]:null};
+function parseThruway(v){const g=[];for(const r of v){const m=/^\s*([WLT])\s*(\d+)\s*-\s*(\d+)/i.exec(String(r?.[1]||''));if(!m)continue;g.push({no:cleanName(r[0]),res:m[1].toUpperCase(),gf:+m[2],ga:+m[3],opp:cleanName(r[2]),when:cleanName(r[3]),loc:cleanName(r[4])})}return g;}
+function parseHomework(v){const h=v.findIndex(r=>/first name/i.test(r?.[0]||''));if(h<0)return null;const months=v[h].slice(2).map(cleanName);const rows=[];for(let r=h+1;r<v.length;r++){const fn=cleanName(v[r]?.[0]);if(!fn)continue;rows.push({name:`${fn} ${cleanName(v[r][1])}`.trim(),cells:months.map((_,i)=>cleanName(v[r][i+2]))})}return{months,rows};}
+const key=n=>String(n||'').replace(/^#?\d+\s*/,m=>/^#/.test(m)?m.trim()+' ':'').trim().toLowerCase();
+const nonEmpty=v=>(v||[]).filter(r=>(r||[]).some(c=>String(c||'').trim()));
+
+/* ---------- rendering: team ---------- */
+function record(){const g=parseThruway(sheet.Thruway);const w=g.filter(x=>x.res==='W').length,l=g.filter(x=>x.res==='L').length,t=g.filter(x=>x.res==='T').length;return{g,w,l,t,gf:g.reduce((s,x)=>s+x.gf,0),ga:g.reduce((s,x)=>s+x.ga,0)}}
+function renderTeam(){
+ const R=record();
+ $('#thruway').innerHTML=R.g.length?`<p class="mt0"><b>${R.w}-${R.l}-${R.t}</b> · ${R.gf} goals for, ${R.ga} against</p><table class="stack"><thead><tr><th>Game</th><th>When</th><th>Opponent</th><th>Result</th><th>Field</th></tr></thead><tbody>${R.g.map(x=>`<tr><td>${esc(x.no)}</td><td>${esc(x.when)}</td><td>${esc(x.opp)}</td><td><span class="chip ${x.res==='W'?'w':x.res==='L'?'l':''}">${esc(x.res)} ${x.gf}-${x.ga}</span></td><td>${esc(x.loc)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">No results found in the Fall Thruway Scheduling tab.</p>';
+ const A=parseAttendance(sheet.Attendance);
+ if(A){const ps=A.players.slice().sort((a,b)=>b.p/(b.rec||1)-a.p/(a.rec||1));
+  $('#attSub').textContent=`${A.dates.length} sessions recorded (${A.dates[A.dates.length-1]} to ${A.dates[0]}) · ${A.players.length} players · late or left early counts as attended`;
+  $('#att').innerHTML=ps.map(p=>{const pc=p.rec?Math.round(100*p.p/p.rec):0;return `<div class="brow"><span>${esc(p.name)}</span><div class="bar ${pc<75?'r':''}"><i style="width:${pc}%"></i></div><span class="small">${pc}% · ${p.p}/${p.rec}${p.t?` · ${p.t} late/left early`:''}</span></div>`}).join('');
+ }else $('#att').innerHTML='<p class="muted">Could not find the attendance table.</p>';
+ const run=parseRun(sheet.Stats);const timed=run.rows.filter(r=>secs(r.time)!=null);const max=Math.max(...timed.map(r=>secs(r.time)),1),min=Math.min(...timed.map(r=>secs(r.time)),max);
+ $('#runSub').innerHTML=`${esc(run.title||'')} · shorter bar = faster${run.link?` · <a href="${esc(run.link)}">Performance record</a>`:''}`;
+ $('#run').innerHTML=run.rows.map(r=>{const s=secs(r.time);const w=s==null?0:Math.round(25+75*(s-min)/((max-min)||1));return `<div class="brow"><span>${esc(r.name)}</span><div class="bar"><i style="width:${w}%"></i></div><span class="small">${esc(r.time||'no time')}</span></div>`}).join('');
+ const H=parseHomework(sheet.Homework);
+ if(H){const any=H.rows.some(r=>r.cells.some(Boolean));$('#hw').innerHTML=(any?'':'<p class="small muted mt0">No homework entries yet.</p>')+`<div class="scroll"><table><thead><tr><th>Player</th>${H.months.map(m=>`<th>${esc(m.slice(0,3))}</th>`).join('')}</tr></thead><tbody>${H.rows.map(r=>`<tr><td>${esc(r.name)}</td>${r.cells.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+ const tabInfo=(n,v)=>{const rows=nonEmpty(v);return rows.length?`<details><summary>${esc(n)} tab · ${rows.length} rows</summary><div class="scroll"><table>${rows.slice(0,40).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div></details>`:`<p class="small"><b>${esc(n)}</b> tab is empty.</p>`};
+ $('#otherTabs').innerHTML=tabInfo('Expenses',sheet.Expenses)+tabInfo('Fundraising',sheet.Fundraising)+tabInfo('Record',sheet.Record)+'<p class="small muted">The <a href="#money">Expenses</a> tab of this hub keeps the ledger. Use “Copy for Google Sheets” there to paste it into the sheet.</p>';
+ const notes=[];
+ if(nonEmpty(sheet.Record).length<4&&R.g.length)notes.push('The Record tab has no results, but the Fall Thruway Scheduling tab has '+R.g.length+' game results. The hub reads results from Fall Thruway Scheduling.');
+ if(!nonEmpty(sheet.Expenses).length)notes.push('The Expenses tab is empty.');
+ if(!nonEmpty(sheet.Fundraising).length)notes.push('The Fundraising tab is empty.');
+ if(A&&H){const hn=new Set(H.rows.map(r=>key(r.name)));const miss=A.players.filter(p=>!hn.has(key(p.name))).map(p=>p.name);if(miss.length)notes.push('Missing from the Homework tab: '+miss.join(', ')+'.')}
+ if(A&&A.dates.some(d=>/^\d{3,4}$/.test(d)))notes.push('An attendance date header is missing its slash: '+A.dates.filter(d=>/^\d{3,4}$/.test(d)).join(', ')+' (probably 10/13).');
+ {const nt=run.rows.filter(r=>secs(r.time)==null).map(r=>r.name);if(nt.length)notes.push('No run time recorded for: '+nt.join(', ')+'.')}
+ if(A){const rk=new Set(run.rows.map(r=>key(r.name)));const miss=A.players.filter(p=>!rk.has(key(p.name))&&!rk.has(key(p.name.split(' ')[0]))).map(p=>p.name);if(miss.length&&run.rows.some(r=>/^#\d/.test(r.name)))notes.push('Not on the run times list: '+miss.join(', ')+'.')}
+ if(A&&A.players.length!==17)notes.push(`The attendance roster has ${A.players.length} players; you said the team has 17.`);
+ $('#dataNotes').innerHTML=notes.length?notes.map(n=>`<li>${esc(n)}</li>`).join(''):'<li>Nothing to fix.</li>';
+ // home KPIs from sheet
+ $('#kRec').textContent=`${R.w}-${R.l}-${R.t}`;$('#kRecSub').textContent=`${R.gf} goals for, ${R.ga} against`;
+ if(A){let p=0,rec=0;A.players.forEach(x=>{p+=x.p;rec+=x.rec});$('#kAtt').textContent=rec?Math.round(100*p/rec)+'%':'–';$('#kAttSub').textContent=`${A.dates.length} sessions · ${A.players.length} players`}
+}
+
+/* ---------- live sheet via Google Sheets connector ---------- */
+let live=false;
+async function goLive(){
+ const btn=$('#liveBtn');btn.disabled=true;$('#liveMsg').textContent='Connecting to Google Sheets…';
+ const mcp=await claude.use('mcp');
+ if(!mcp){$('#liveMsg').textContent='Live loading is not available in this view. Showing the Dec 20, 2026 copy.';btn.disabled=false;return}
+ let got=0;
+ for(const[k,range]of Object.entries(TABS)){
+  mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SID,range},ev=>{
+   if(ev.type==='error'){if(!got){$('#liveMsg').textContent='Could not reach Google Sheets ('+(ev.error?.code||'error')+'). Showing the Dec 20, 2026 copy.';btn.disabled=false}return}
+   let p=ev.result?.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch{p=null}}
+   const vals=Array.isArray(p?.values)?p.values:(p&&typeof p==='object'?[]:null);
+   if(vals==null)return;
+   sheet[k]=vals;got++;live=true;
+   const at=ev.result?.cache?.storedAt?new Date(ev.result.cache.storedAt):new Date();
+   $('#liveMsg').textContent='Live from Team Info 26-27 · updated '+at.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+   btn.textContent='Live';renderTeam();renderHome();
+  },{refetchInterval:300000});
+ }
+ try{localStorage.setItem('tsunamiLive','1')}catch{}
+}
+$('#liveBtn').addEventListener('click',goLive);
+
+/* ---------- schedule ---------- */
+const opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(l)}</option>`).join('');
+const compOpts=COMPS.map(c=>[c.id,c.name]);
+$('#gComp').innerHTML=opt(compOpts);$('#iComp').innerHTML=opt(compOpts.filter(c=>['hershey','cobras','chili','other'].includes(c[0])));
+$('#gStat').innerHTML=opt(STATUSES.map(s=>[s,s]),'Scheduled');
+$('#gFilter').innerHTML=opt([['','All competitions'],['upcoming','Upcoming only'],...compOpts]);
+function compStats(id){const g=games.filter(x=>x.comp===id);return{n:g.length,posted:g.filter(x=>x.status==='Posted in TeamSnap'||x.status==='Played').length,todo:g.filter(x=>x.status==='To schedule'||x.status==='Scheduled'||x.status==='Released').length}}
+function compCard(c){const s=compStats(c.id);const u=link('l_'+c.id);
+ return `<div class="card comp ${c.kind==='t'?'t':''}"><h3>${esc(c.name)}</h3><div class="small muted">${esc(c.org)} · ${esc(c.when)}</div><p class="small" style="margin:8px 0">${esc(c.role)}</p>
+ <div class="row small"><span class="chip">${s.n} game${s.n===1?'':'s'}</span>${s.todo?`<span class="chip warn">${s.todo} not in TeamSnap yet</span>`:''}${s.posted?`<span class="chip w">${s.posted} posted</span>`:''}</div>
+ <p class="small" style="margin:10px 0 0">${u?`<a href="${esc(u)}">Open page</a>`:`<a href="#links">Add a link</a>`}</p></div>`}
+function renderSchedule(){
+ $('#tsBtn').href=link('teamsnap');
+ const main=COMPS.filter(c=>c.kind!=='o');
+ $('#compCards').innerHTML=main.map(compCard).join('');$('#compCardsHome').innerHTML=main.map(compCard).join('');
+ const f=$('#gFilter').value;
+ let list=games.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ if(f==='upcoming')list=list.filter(g=>g.date>=TODAY);else if(f)list=list.filter(g=>g.comp===f);
+ const box=$('#gTable');if(box.contains(document.activeElement)){box.dataset.stale=1;return}
+ box.innerHTML=list.length?`<table class="stack"><thead><tr><th>Date</th><th>Time</th><th>Competition</th><th>Opponent</th><th>Where</th><th>Status</th><th>Result</th><th>Video</th><th></th></tr></thead><tbody>${list.map(g=>`<tr data-id="${esc(g.id)}"><td>${fmtDate(g.date)}</td><td>${fmtTime(g.time)}</td><td>${esc(compName(g.comp))}</td><td>${g.ha==='away'?'@ ':g.ha==='home'?'vs ':''}${esc(g.opp)}</td><td>${esc(g.loc)}</td>
+ <td><select data-f="status" aria-label="Status">${opt(STATUSES.map(s=>[s,s]),g.status)}</select></td>
+ <td><input data-f="result" value="${esc(g.result||'')}" placeholder="W 2-1" aria-label="Result" style="width:6.5em"></td>
+ <td><input data-f="video" value="${esc(g.video||'')}" placeholder="YouTube link" aria-label="Video link" style="width:9em">${safeUrl(g.video)?` <a href="${esc(g.video)}">Watch</a>`:''}</td>
+ <td><button class="x" data-del="${esc(g.id)}" aria-label="Delete game">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No games yet. Add league and State Cup games as you schedule them, and import tournament schedules when they are released.</p>';
+}
+$('#gTable').addEventListener('focusout',e=>{const box=$('#gTable');setTimeout(()=>{if(box.dataset.stale&&!box.contains(document.activeElement)){delete box.dataset.stale;renderSchedule()}},0)});
+$('#gFilter').addEventListener('change',renderSchedule);
+$('#gTable').addEventListener('change',async e=>{const f=e.target.dataset.f;if(!f||!db)return;const id=e.target.closest('tr').dataset.id;try{await db.doc('games/'+id).update({[f]:e.target.value.trim()})}catch(err){flash('Could not save that change.')}});
+$('#gTable').addEventListener('click',async e=>{const id=e.target.dataset.del;if(!id||!db)return;if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Confirm delete';return}try{await db.doc('games/'+id).delete()}catch{flash('Could not delete.')}});
+$('#gForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return flash('Saving is not available in this view.');
+ const g={comp:$('#gComp').value,date:$('#gDate').value,time:$('#gTime').value,opp:$('#gOpp').value.trim(),ha:$('#gHA').value,loc:$('#gLoc').value.trim(),status:$('#gStat').value,result:'',video:'',createdAt:Date.now()};
+ try{await db.collection('games').add(g);['gDate','gTime','gOpp','gLoc'].forEach(i=>$('#'+i).value='')}catch{flash('Could not save the game.')}});
+
+/* ---------- Claude helpers ---------- */
+const sErr=c=>({not_granted:'Using Claude was not allowed for this page.',sampling_disabled:'Claude is not available for this account.',rate_limited:'Too many requests right now. Try again in a minute.',image_rejected:'That image could not be read. Try a PNG or JPG screenshot.',invalid_json:'Claude\u2019s answer could not be read. Try again.',refused:'Claude declined this request.',session_expired:'Please sign in again.',images_unavailable:'Screenshots cannot be sent from this view.'}[c]||'Something went wrong. Try again.');
+let sample=null,imgOK=false;
+(async()=>{sample=await claude.use('sample');if(!sample){$('#shotCard').querySelector('.drop').innerHTML='<p class="muted">Reading screenshots needs Claude, which is not available in this view. Add transactions by hand.</p>';$('#impCard').classList.add('hide');return}
+ const lim=await sample.limits().catch(()=>null);imgOK=!!lim?.images;
+ if(!imgOK){$('#shotCard').querySelector('.drop').innerHTML='<p class="muted">Screenshots cannot be read in this view. Add transactions by hand.</p>';$('#iImg').closest('div').classList.add('hide')}})();
+const yearRule='The team season runs August 2026 to July 2027. If a date has no year, use 2026 for August to December and 2027 for January to July.';
+
+/* ---------- tournament import ---------- */
+let pendingGames=[];
+$('#iGo').addEventListener('click',async()=>{
+ if(!sample)return;const text=$('#iText').value.trim();const img=$('#iImg').files[0];
+ if(!text&&!img){$('#iStatus').textContent='Paste the schedule or add a screenshot first.';return}
+ const comp=$('#iComp').value;$('#iGo').disabled=true;$('#iStatus').textContent='Thinking…';$('#iReview').innerHTML='';
+ const prompt=`Below is a youth soccer tournament schedule (${compName(comp)}). Find every game played by our team, Chili Tsunami (it may appear as "Tsunami", "Chili Tsunami", "Chili SA", "CSA Tsunami" or similar). ${yearRule} Today is ${TODAY}.
+Reply with only JSON: {"games":[{"date":"YYYY-MM-DD","time":"HH:MM" (24-hour, or "" if unknown),"opponent":"team name or TBD","homeAway":"home"|"away"|"neutral","location":"field or site","notes":"bracket, game number, etc."}],"teamFound":true|false}
+If our team is not in the schedule, return {"games":[],"teamFound":false}.
+${text?'Schedule text:\n'+text.slice(0,60000):'The schedule is in the attached screenshot.'}`;
+ try{const r=await sample.json(prompt,imgOK&&img?{images:[img]}:{});
+  pendingGames=(Array.isArray(r?.games)?r.games:[]).map(g=>({comp,date:String(g.date||''),time:/^\d{1,2}:\d{2}$/.test(g.time||'')?g.time:'',opp:String(g.opponent||''),ha:['home','away','neutral'].includes(g.homeAway)?g.homeAway:'neutral',loc:[g.location,g.notes].filter(Boolean).join(' · '),status:'Released',result:'',video:''}));
+  if(!pendingGames.length){$('#iStatus').textContent=r?.teamFound===false?'Chili Tsunami was not found in that schedule.':'No games found.';return}
+  $('#iStatus').textContent=`Found ${pendingGames.length} game${pendingGames.length===1?'':'s'}. Check them, then add.`;
+  $('#iReview').innerHTML=`<table class="stack"><thead><tr><th>Add</th><th>Date</th><th>Time</th><th>Opponent</th><th>Where</th></tr></thead><tbody>${pendingGames.map((g,i)=>`<tr><td><input type="checkbox" data-i="${i}" checked aria-label="Add this game"></td><td>${fmtDate(g.date)}</td><td>${fmtTime(g.time)}</td><td>${esc(g.opp)}</td><td>${esc(g.loc)}</td></tr>`).join('')}</tbody></table><button id="iAdd" type="button" class="mt">Add checked games</button>`;
+ }catch(e){$('#iStatus').textContent=sErr(e?.code)}finally{$('#iGo').disabled=false}});
+$('#iReview').addEventListener('click',async e=>{if(e.target.id!=='iAdd'||!db)return;e.target.disabled=true;
+ const picks=[...$('#iReview').querySelectorAll('input[data-i]')].filter(c=>c.checked).map(c=>pendingGames[+c.dataset.i]);
+ try{for(const g of picks)await db.collection('games').add({...g,createdAt:Date.now()});$('#iStatus').textContent=`Added ${picks.length} game${picks.length===1?'':'s'}. They are marked “Released” until you post them in TeamSnap.`;$('#iReview').innerHTML='';$('#iText').value='';$('#iImg').value=''}catch{$('#iStatus').textContent='Could not save all games.';e.target.disabled=false}});
+
+/* ---------- money ---------- */
+const catOpts=dir=>(dir==='in'?IN_CATS:OUT_CATS).map(c=>[c,c]);
+const forOpts=[['general','General team costs'],...COMPS.filter(c=>c.id!=='other').map(c=>[c.id,c.name])];
+function setCatSel(){$('#tCat').innerHTML=opt(catOpts($('#tDir').value))}
+setCatSel();$('#tDir').addEventListener('change',setCatSel);$('#tComp').innerHTML=opt(forOpts,'general');
+const totals=()=>{let i=0,o=0;for(const t of txns){const a=Math.abs(+t.amount||0);t.dir==='in'?i+=a:o+=a}return{i,o,bal:(+money.opening||0)+i-o}};
+function bars(map,cls){const e=Object.entries(map).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);const m=Math.max(...e.map(x=>x[1]),1);return e.length?e.map(([k,v])=>`<div class="brow"><span>${esc(k)}</span><div class="bar ${cls||''}"><i style="width:${Math.max(2,Math.round(100*v/m))}%"></i></div><span class="small">${usd.format(v)}</span></div>`).join(''):'<p class="muted">No spending logged yet.</p>'}
+function renderMoney(){
+ const T=totals();$('#mIn').textContent=usd.format(T.i);$('#mOut').textContent=usd.format(T.o);$('#mBal').textContent=usd.format(T.bal);
+ $('#mBalSub').textContent=money.opening?`Includes starting balance of ${usd.format(+money.opening)}`:'Set a starting balance below';
+ $('#mFund').textContent=usd.format(txns.filter(t=>t.dir==='in'&&(t.cat==='Fundraising'||t.cat==='Sponsorship')).reduce((s,t)=>s+Math.abs(+t.amount||0),0));
+ $('#kBal').textContent=usd.format(T.bal);$('#kBalSub').textContent=`${txns.length} transaction${txns.length===1?'':'s'} logged`;
+ if(document.activeElement!==$('#openBal'))$('#openBal').value=money.opening??'';
+ if(document.activeElement!==$('#bankBal'))$('#bankBal').value=money.bank??'';
+ if(money.bank!==undefined&&money.bank!==''){const d=+money.bank-T.bal;$('#balMsg').textContent=Math.abs(d)<0.005?`Ledger matches the bank (${usd.format(+money.bank)}, checked ${money.bankDate||''}).`:`Bank ${usd.format(+money.bank)} vs ledger ${usd.format(T.bal)}: ${d>0?'bank has':'ledger has'} ${usd.format(Math.abs(d))} more. Look for missing or duplicate transactions.`}
+ const cat={},cmp={};for(const t of txns)if(t.dir==='out'){const a=Math.abs(+t.amount||0);cat[t.cat]=(cat[t.cat]||0)+a;const n=compName(t.comp||'general');cmp[n]=(cmp[n]||0)+a}
+ $('#byCat').innerHTML=bars(cat,'r');$('#byComp').innerHTML=bars(cmp);
+ const q=$('#tSearch').value.trim().toLowerCase(),f=$('#tFilter').value;
+ const list=txns.filter(t=>(!f||t.dir===f)&&(!q||[t.desc,t.cat,compName(t.comp)].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const box=$('#tTable');if(box.contains(document.activeElement)){box.dataset.stale=1;return}
+ box.innerHTML=list.length?`<table class="stack"><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>For</th><th class="n">Amount</th><th></th></tr></thead><tbody>${list.map(t=>`<tr data-id="${esc(t.id)}"><td>${fmtDate(t.date)}</td><td>${esc(t.desc)}${t.receiptId?` · <a href="/_blob/${encodeURIComponent(t.receiptId)}">screenshot</a>`:''}</td>
+ <td><select data-f="cat" aria-label="Category">${opt(catOpts(t.dir),t.cat)}</select></td><td><select data-f="comp" aria-label="For">${opt(forOpts,t.comp||'general')}</select></td>
+ <td class="n" style="color:${t.dir==='in'?'var(--ok)':'var(--chili)'}">${t.dir==='in'?'+':'−'}${usd.format(Math.abs(+t.amount||0))}</td><td><button class="x" data-del="${esc(t.id)}" aria-label="Delete transaction">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No transactions yet. Add a bank screenshot or type one in.</p>';
+}
+$('#tTable').addEventListener('focusout',()=>{const box=$('#tTable');setTimeout(()=>{if(box.dataset.stale&&!box.contains(document.activeElement)){delete box.dataset.stale;renderMoney()}},0)});
+$('#tSearch').addEventListener('input',renderMoney);$('#tFilter').addEventListener('change',renderMoney);
+$('#tTable').addEventListener('change',async e=>{const f=e.target.dataset.f;if(!f||!db)return;const id=e.target.closest('tr').dataset.id;try{await db.doc('txns/'+id).update({[f]:e.target.value})}catch{flash('Could not save that change.')}});
+$('#tTable').addEventListener('click',async e=>{const id=e.target.dataset.del;if(!id||!db)return;if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Confirm delete';return}try{await db.doc('txns/'+id).delete()}catch{flash('Could not delete.')}});
+$('#tForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return flash('Saving is not available in this view.');
+ const amt=Math.abs(parseFloat($('#tAmt').value));if(!amt)return;
+ try{await db.collection('txns').add({date:$('#tDate').value,dir:$('#tDir').value,amount:Math.round(amt*100)/100,cat:$('#tCat').value,comp:$('#tComp').value,desc:$('#tDesc').value.trim(),source:'manual',createdAt:Date.now()});['tAmt','tDesc'].forEach(i=>$('#'+i).value='')}catch{flash('Could not save.')}});
+$('#balSave').addEventListener('click',async()=>{if(!db||!loaded.money)return flash('Saved data has not loaded yet.');
+ const o=$('#openBal').value,b=$('#bankBal').value;try{await db.doc('config/money').set({opening:o===''?'':+o,bank:b===''?'':+b,bankDate:b===''?'':TODAY});if(b==='')$('#balMsg').textContent='Saved.';else renderMoney()}catch{flash('Could not save.')}});
+$('#tCopy').addEventListener('click',async()=>{const rows=[['Date','Description','Category','For','Money in','Money out'],...txns.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(t=>[t.date,t.desc,t.cat,compName(t.comp||'general'),t.dir==='in'?(+t.amount).toFixed(2):'',t.dir==='out'?(+t.amount).toFixed(2):''])];
+ const tsv=rows.map(r=>r.map(c=>String(c??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(tsv);$('#copyMsg').textContent=`Copied ${txns.length} rows. Paste into cell A1 of the Expenses tab.`}catch{$('#copyMsg').innerHTML='Copy did not work here. Select and copy this instead:<textarea readonly style="margin-top:6px">'+esc(tsv)+'</textarea>'}});
+
+/* screenshot reading */
+let pendingTx=[],shotBal=null;
+const drop=$('#drop');
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(f.length)readShots(f)});
+$('#shot').addEventListener('change',e=>{const f=[...e.target.files];if(f.length)readShots(f)});
+async function readShots(files){
+ if(!sample||!imgOK){$('#sStatus').textContent='Screenshots cannot be read in this view.';return}
+ const lim=await sample.limits().catch(()=>null);const maxN=lim?.images?.maxCount||1;
+ files=files.slice(0,maxN);$('#sStatus').textContent=`Reading ${files.length} screenshot${files.length>1?'s':''}… this can take up to a minute.`;$('#sReview').innerHTML='';
+ const prompt=`These are screenshots of a youth soccer team's bank account (Chili Tsunami, a travel soccer team). Read every posted transaction you can see. ${yearRule} Today is ${TODAY}.
+For each transaction give: date (YYYY-MM-DD), description (as shown, shortened if very long), amount (positive number), direction ("out" for debits, withdrawals, payments, checks; "in" for deposits, credits, transfers in), pending (true if marked pending), category, and competition.
+category for "out" must be one of: ${OUT_CATS.join('; ')}. category for "in" must be one of: ${IN_CATS.join('; ')}.
+competition must be one of: general, thruway (Spring Thruway League / US Club Soccer), excelsior (Excelsior League / NYSW), statecup, hershey, cobras, chili (Chili Soccer Association tournament). Use general when unsure.
+Also give the account's ending or available balance if one is shown, else null.
+Reply with only JSON: {"transactions":[{"date":"","description":"","amount":0,"direction":"out","pending":false,"category":"","competition":"general"}],"balance":null}`;
+ let receiptId='';
+ try{const assets=await claude.use('assets');if(assets&&files[0]){const up=await assets.upload(files[0]);receiptId=up?.id||''}}catch{}
+ try{const r=await sample.json(prompt,{images:files});
+  const okComp=new Set(forOpts.map(x=>x[0]));
+  pendingTx=(Array.isArray(r?.transactions)?r.transactions:[]).map(t=>{const dir=t.direction==='in'?'in':'out';const cats=dir==='in'?IN_CATS:OUT_CATS;
+   return{date:/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')?t.date:'',desc:String(t.description||'').slice(0,200),amount:Math.round(Math.abs(+t.amount||0)*100)/100,dir,pending:!!t.pending,cat:cats.includes(t.category)?t.category:cats[cats.length-1],comp:okComp.has(t.competition)?t.competition:'general',source:'screenshot',receiptId}}).filter(t=>t.amount>0);
+  pendingTx.forEach(t=>{t.dup=txns.some(x=>x.date===t.date&&Math.abs((+x.amount)-t.amount)<0.005&&x.dir===t.dir)});
+  if(!pendingTx.length){$('#sStatus').textContent='No transactions found in that screenshot.';return}
+  const bal=typeof r?.balance==='number'?r.balance:null;
+  $('#sStatus').textContent=`Found ${pendingTx.length} transaction${pendingTx.length===1?'':'s'}${bal!=null?` · screenshot balance ${usd.format(bal)}`:''}. Check each line; possible duplicates and pending items are unticked.${bal!=null?' Adding them also saves that balance for the bank check.':''}`;
+  shotBal=bal;
+  $('#sReview').innerHTML=`<table class="stack"><thead><tr><th>Add</th><th>Date</th><th>Description</th><th>Category</th><th class="n">Amount</th></tr></thead><tbody>${pendingTx.map((t,i)=>`<tr><td><input type="checkbox" data-i="${i}" ${t.dup||t.pending?'':'checked'} aria-label="Add this transaction"></td><td>${t.date?fmtDate(t.date):'<span class="chip warn">no date</span>'}</td><td>${esc(t.desc)} ${t.dup?'<span class="chip warn">possible duplicate</span>':''}${t.pending?' <span class="chip">pending</span>':''}</td><td><select data-c="${i}" aria-label="Category">${opt(catOpts(t.dir),t.cat)}</select></td><td class="n">${t.dir==='in'?'+':'−'}${usd.format(t.amount)}</td></tr>`).join('')}</tbody></table><div class="row mt"><button id="sAdd" type="button">Add ticked transactions</button><button id="sCancel" type="button" class="ghost">Discard</button></div>`;
+ }catch(e){$('#sStatus').textContent=sErr(e?.code)}finally{$('#shot').value=''}}
+$('#sReview').addEventListener('change',e=>{const i=e.target.dataset.c;if(i!=null)pendingTx[+i].cat=e.target.value});
+$('#sReview').addEventListener('click',async e=>{
+ if(e.target.id==='sCancel'){pendingTx=[];$('#sReview').innerHTML='';$('#sStatus').textContent='Discarded.';return}
+ if(e.target.id!=='sAdd'||!db)return;e.target.disabled=true;
+ const picks=[...$('#sReview').querySelectorAll('input[data-i]')].filter(c=>c.checked).map(c=>pendingTx[+c.dataset.i]);
+ const noDate=picks.filter(t=>!t.date).length;if(noDate){$('#sStatus').textContent=`${noDate} ticked line${noDate>1?'s have':' has'} no date. Untick ${noDate>1?'them':'it'} and add ${noDate>1?'them':'it'} by hand.`;e.target.disabled=false;return}
+ try{for(const t of picks){const{dup,pending,...row}=t;await db.collection('txns').add({...row,createdAt:Date.now()})}
+  $('#sStatus').textContent=`Added ${picks.length} transaction${picks.length===1?'':'s'}.`;$('#sReview').innerHTML='';pendingTx=[];
+  if(shotBal!=null&&loaded.money){await db.doc('config/money').set({opening:money.opening??'',bank:shotBal,bankDate:TODAY});shotBal=null}
+ }catch{$('#sStatus').textContent='Could not save all transactions. Check the ledger before trying again.';e.target.disabled=false}});
+
+/* ---------- duties ---------- */
+function dutyRow(id,label,text,now){return `<label class="duty ${done[id]?'done':''} ${now?'now':''}"><input type="checkbox" data-d="${esc(id)}" ${done[id]?'checked':''}>${label!=null?`<span class="m">${esc(label)}</span>`:''}<span class="t">${esc(text)}</span></label>`}
+function renderDuties(){
+ const m=now.getMonth()+1;
+ const mine=[...MY_DUTIES.map(([id,t])=>[id,t,false]),...custom.map(c=>['u_'+c.id,c.text,true])];
+ $('#myDuties').innerHTML=mine.map(([id,t,isC])=>isC?`<div class="row" style="flex-wrap:nowrap">${dutyRow(id,null,t)}<button class="x" data-cdel="${esc(id.slice(2))}" aria-label="Remove job">Remove</button></div>`:dutyRow(id,null,t)).join('');
+ $('#csaDuties').innerHTML=CSA.map(([id,l,t,a,b])=>dutyRow(id,l,t,a&&inMonth(a,b,m))).join('');
+ const cur=CSA.filter(([id,, ,a,b])=>a&&inMonth(a,b,m)&&!done[id]);
+ $('#nowDuties').innerHTML=cur.length?cur.map(([id,l,t])=>dutyRow(id,l,t,true)).join(''):'<p class="muted">Nothing left on the CSA checklist for this month.</p>';
+}
+document.addEventListener('change',async e=>{const id=e.target.dataset.d;if(!id)return;if(!db){e.target.checked=!e.target.checked;return flash('Saving is not available in this view.')}
+ const v=e.target.checked;try{v?await db.doc('duties/'+id).set({done:true,at:TODAY}):await db.doc('duties/'+id).delete()}catch{e.target.checked=!v;flash('Could not save.')}});
+$('#myDuties').addEventListener('click',async e=>{const id=e.target.dataset.cdel;if(!id||!db)return;try{await db.doc('customDuties/'+id).delete();await db.doc('duties/u_'+id).delete()}catch{flash('Could not remove.')}});
+$('#cForm').addEventListener('submit',async e=>{e.preventDefault();const t=$('#cText').value.trim();if(!t||!db)return;try{await db.collection('customDuties').add({text:t,createdAt:Date.now()});$('#cText').value=''}catch{flash('Could not save.')}});
+
+/* ---------- links & application kit ---------- */
+function renderLinks(){
+ $('#quickLinks').innerHTML=QUICK.map((k,i)=>{const l=LINKS.find(x=>x[0]===k);return `<a href="${esc(link(k))}" class="${i>3?'alt':''}">${esc(l[1])}<span>${esc(l[2])}</span></a>`}).join('');
+ $('#sheetLink').href=link('sheet');$('#ckLink').href=link('checklist');$('#gotLink').href=link('gotsport');$('#tsBtn').href=link('teamsnap');
+ if(!$('#lFields').contains(document.activeElement))$('#lFields').innerHTML=LINKS.map(([k,l,d,def])=>`<div><label for="L_${k}">${esc(l)}</label><input id="L_${k}" type="url" value="${esc(links[k]||'')}" placeholder="${esc(def||'https://')}"></div>`).join('');
+ const F={aTeam:'team',aAge:'age',aGot:'got',aUsc:'usc',aNysw:'nysw',aCoach:'coach',aHist:'hist'};
+ for(const[i,k]of Object.entries(F)){const el=$('#'+i);if(document.activeElement!==el&&!el.dataset.touched)el.value=app[k]??(k==='team'?'Chili Tsunami':'')}
+}
+$('#aForm').addEventListener('input',e=>e.target.dataset.touched=1);
+$('#lForm').addEventListener('submit',async e=>{e.preventDefault();if(!db||!loaded.links)return flash('Saved data has not loaded yet.');
+ const out={};let bad=0;for(const[k]of LINKS){const v=$('#L_'+k).value.trim();if(!v)continue;if(!safeUrl(v)){bad++;continue}out[k]=v}
+ try{await db.doc('config/links').set(out);$('#lMsg').textContent=bad?`Saved. ${bad} link${bad>1?'s were':' was'} skipped because ${bad>1?'they do':'it does'} not start with https://.`:'Links saved.'}catch{$('#lMsg').textContent='Could not save links.'}});
+$('#aForm').addEventListener('submit',async e=>{e.preventDefault();if(!db||!loaded.app)return flash('Saved data has not loaded yet.');
+ const o={team:$('#aTeam').value.trim(),age:$('#aAge').value.trim(),got:$('#aGot').value.trim(),usc:$('#aUsc').value.trim(),nysw:$('#aNysw').value.trim(),coach:$('#aCoach').value.trim(),hist:$('#aHist').value.trim()};
+ try{await db.doc('config/app').set(o);document.querySelectorAll('#aForm [data-touched]').forEach(x=>delete x.dataset.touched);$('#aMsg').textContent='Saved.'}catch{$('#aMsg').textContent='Could not save.'}});
+$('#aCopy').addEventListener('click',async()=>{const R=record();const v=i=>$('#'+i).value.trim();
+ const txt=[`Team: ${v('aTeam')}`,v('aAge')&&`Age group: ${v('aAge')}`,'Club: Chili Soccer Association',v('aCoach')&&`Head coach: ${v('aCoach')}`,v('aGot')&&`GotSport team ID: ${v('aGot')}`,v('aUsc')&&`US Club Soccer ID: ${v('aUsc')}`,v('aNysw')&&`NYSW ID: ${v('aNysw')}`,
+  `2026 Fall Thruway League: ${R.w}-${R.l}-${R.t} (${R.gf} GF, ${R.ga} GA)`,'2027 spring: Spring Thruway League (US Club Soccer), Excelsior League (NYSW), State Cup',v('aHist')&&`Past tournaments:\n${v('aHist')}`].filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('#aMsg').textContent='Copied.'}catch{$('#aMsg').innerHTML='Copy did not work here. Select and copy this instead:<textarea readonly style="margin-top:6px">'+esc(txt)+'</textarea>'}});
+
+/* ---------- home ---------- */
+function renderHome(){
+ const up=games.filter(g=>g.date>=TODAY&&g.status!=='Cancelled').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ if(up[0]){$('#kNext').textContent=fmtDate(up[0].date).replace(/, \d{4}$/,'');$('#kNextSub').textContent=`${compName(up[0].comp)}${up[0].opp?' · '+(up[0].ha==='away'?'@ ':'vs ')+up[0].opp:''}`}
+ else{$('#kNext').textContent='None scheduled';$('#kNextSub').textContent='Add games in Schedule'}
+ const posts=games.filter(g=>g.status==='Released'||g.status==='Scheduled').length;
+ $('#upcoming').innerHTML=(posts?`<p class="note warn mt0">${posts} game${posts>1?'s are':' is'} not posted in TeamSnap yet. <a href="#schedule">Review</a></p>`:'')+(up.length?`<table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Status</th></tr></thead><tbody>${up.slice(0,6).map(g=>`<tr><td>${fmtDate(g.date)} ${fmtTime(g.time)}</td><td>${esc(compName(g.comp))}${g.opp?' · '+(g.ha==='away'?'@ ':'vs ')+esc(g.opp):''}</td><td><span class="chip">${esc(g.status)}</span></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No upcoming games saved yet. TeamSnap has the families\u2019 schedule.</p>');
+}
+function renderAll(){renderLinks();renderSchedule();renderMoney();renderDuties();renderHome()}
+
+/* ---------- routing ---------- */
+const VIEWS=['home','schedule','money','team','duties','links'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',route);route();
+
+let flashT;function flash(m){$('#dbStatus').textContent=m;clearTimeout(flashT);flashT=setTimeout(()=>dbStatus(),6000)}
+let dbState='Connecting to saved data…';function dbStatus(s){if(s!=null)dbState=s;$('#dbStatus').textContent=dbState}
+$('#tDate').value=TODAY;
+renderTeam();renderAll();
+try{if(localStorage.getItem('tsunamiLive')==='1')goLive()}catch{}
+
+/* ---------- saved data ---------- */
+(async()=>{
+ db=await claude.use('db');
+ if(!db){dbStatus('Saving is not available in this view. Open the hub on claude.ai while signed in to save games, money and checklists.');return}
+ const timer=setTimeout(()=>dbStatus('Saved data is taking a while to load. What you see may be out of date.'),10000);
+ const ok=()=>{clearTimeout(timer);dbStatus('')};
+ const fail=e=>{clearTimeout(timer);dbStatus(e?.code==='revoked'?'The connection to saved data was lost.':'Saved data could not be loaded.')};
+ const list=(snap)=>snap.docs.map(d=>({...d.data(),id:d.id}));
+ db.collection('games').onSnapshot(s=>{games=list(s);if(!s.metadata.fromCache)ok();renderSchedule();renderHome()},fail);
+ db.collection('txns').onSnapshot(s=>{txns=list(s);if(!s.metadata.fromCache)ok();renderMoney()},fail);
+ db.collection('duties').onSnapshot(s=>{done={};s.docs.forEach(d=>{if(d.data()?.done)done[d.id]=true});renderDuties()},fail);
+ db.collection('customDuties').orderBy('createdAt').onSnapshot(s=>{custom=list(s);renderDuties()},fail);
+ const cfg=(k,fn)=>db.doc('config/'+k).onSnapshot(s=>{fn(s.exists?s.data():{});if(!s.metadata.fromCache)loaded[k]=true;renderAll()},fail);
+ cfg('links',d=>links={...d});cfg('money',d=>money={...d});cfg('app',d=>app={...d});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#gForm input,#gForm select,#tForm input,#tForm select,#iText,#iComp,#aForm input,#aForm textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
